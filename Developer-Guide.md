@@ -4,6 +4,8 @@
 
 Adding in the web.config located in C:\inetpub\wwwroot\wss\VirtualDirectories\[SHAREPOINT_SITE]:
 
+[SHAREPOINT_SITE] -> www.mysite.com
+
 ``` xml
 
 <configSections>
@@ -24,3 +26,6 @@ Adding in the web.config located in C:\inetpub\wwwroot\wss\VirtualDirectories\[S
   </system.webServer>
 
 ```
+In **sharePointService** element, change the **assemblyName** property to the assembly name sharepoint project.
+
+[NAME_ASSEMBLY_SHAREPOINT_PROJECT] -> myassembly.dll
