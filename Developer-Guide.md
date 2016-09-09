@@ -1,5 +1,3 @@
-# Developer Guide
-
 ## Configuration
 
 Adding in the web.config located in C:\inetpub\wwwroot\wss\VirtualDirectories\[SHAREPOINT_SITE]:
