@@ -26,6 +26,84 @@ Adding in the web.config located in C:\inetpub\wwwroot\wss\VirtualDirectories\[S
   </system.webServer>
 
 ```
-In **sharePointService** element, change the **assemblyName** property to the assembly name sharepoint project.
+In the **sharePointService** element, change the **assemblyName** property to the assembly name of the sharepoint project.
 
-[NAME_ASSEMBLY_SHAREPOINT_PROJECT] -> myassembly.dll
+[NAME_ASSEMBLY_SHAREPOINT_PROJECT] -> MyAssembly.dll
+
+## Creating a Service
+
+``` C#
+
+public class MyService : ServiceBase {
+  
+	[Route]
+	public object GetAll() {
+	
+		//TODO
+	
+	}
+}
+
+```
+
+## Calling the Service
+
+``` javascript
+$.ajax({
+	url: '/services/myservice.sps/getall'
+  });
+```
+
+## Creating a Model
+
+``` C#
+	public class MyItem : SharePointItem
+	{
+		[JsonProperty("field")]
+		[SharePointField("Field")]
+		public string Field { get; set; }
+
+	}
+```
+
+## Creating a Repository
+
+``` C#
+	public class MyRepository : SharePointRepository<MyItem>
+	{
+		public MyRepository(SPWeb rootWeb)
+			: base(rootWeb)
+		{
+		}
+
+		public MyItem GetByTitle(string title)
+		{
+			var query = string.Format(@"<Where>
+								<Eq>
+									<FieldRef Name='Title' />
+									<Value Type='Text'>{0}</Value>
+								</Eq>
+							</Where>", title);
+
+			var result = GetAll(query).SingleOrDefault();
+
+			return result;
+		}
+	}
+```
+
+## Calling MyRepository
+
+``` C#
+	using (SPSite site = new SPSite("http://sharepoint.site"))
+	{
+		using (SPWeb web = site.OpenWeb())
+		{
+			var myRepository = new MyRepository(web);
+                    
+			var item = myRepository.GetById(1);
+
+			Assert.IsTrue(item != null);
+		}
+	}
+```
