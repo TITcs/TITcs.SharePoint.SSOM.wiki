@@ -1,4 +1,3 @@
-# Samples
 ## Infinity Scroll
 
 JavaScript file:
