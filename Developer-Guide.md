@@ -69,6 +69,7 @@ $.ajax({
 ## Creating a Repository
 
 ``` C#
+        [SharePointList("MyList")]
 	public class MyRepository : SharePointRepository<MyItem>
 	{
 		public MyRepository(SPWeb rootWeb)
@@ -89,6 +90,27 @@ $.ajax({
 
 			return result;
 		}
+	        public int Add(string title)
+	        {
+	            var fields = new Fields<Item>();
+
+	            fields.Add(i => i.Title, title);
+        	    fields.Add(i => i.CriadoPor, new Lookup(22, "Frederico Braun"));
+
+	            var id = Insert(fields);
+
+        	    return id;
+	        }
+
+	        public void Update(int id, string title)
+	        {
+	            var fields = new Fields<Item>();
+
+	            fields.Add(i => i.Id, 21);
+	            fields.Add(i => i.Title, title);
+	
+	            Update(fields);
+	        }
 	}
 ```
 
