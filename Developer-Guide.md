@@ -69,49 +69,45 @@ $.ajax({
 ## Creating a Repository
 
 ``` C#
-        [SharePointList("MyList")]
-	public class MyRepository : SharePointRepository<MyItem>
-	{
-		public MyRepository(SPWeb rootWeb)
-			: base(rootWeb)
-		{
-		}
+    [SharePointList("MyList")]
+    public class MyRepository: SharePointRepository<Item>
+    {
+        public MyRepository(SPWeb rootWeb)
+            : base(rootWeb)
+        {
+        }
 
-		public MyItem GetByTitle(string title)
-		{
-			var query = string.Format(@"<Where>
-								<Eq>
-									<FieldRef Name='Title' />
-									<Value Type='Text'>{0}</Value>
-								</Eq>
-							</Where>", title);
+        public Item GetByTitle(string title)
+        {
+            var query = string.Format(@"<Where><Eq><FieldRef Name='Title' /><Value Type='Text'>{0}</Value></Eq></Where>", title);
 
-			var result = GetAll(query).SingleOrDefault();
+            var result = GetAll(query).FirstOrDefault();
 
-			return result;
-		}
-	        public int Add(string title)
-	        {
-	            var fields = new Fields<Item>();
+            return result;
+        }
 
-	            fields.Add(i => i.Title, title);
-        	    fields.Add(i => i.CriadoPor, new Lookup(22, "Frederico Braun"));
+        public int Add(string title)
+        {
+            var fields = new Fields<Item>();
 
-	            var id = Insert(fields);
+            fields.Add(i => i.Title, title);
+            fields.Add(i => i.CriadoPor, new Lookup(22, "Frederico Braun"));
 
-        	    return id;
-	        }
+            var id = Insert(fields);
 
-	        public void Update(int id, string title)
-	        {
-	            var fields = new Fields<Item>();
+            return id;
+        }
 
-	            fields.Add(i => i.Id, 21);
-	            fields.Add(i => i.Title, title);
-	
-	            Update(fields);
-	        }
-	}
+        public void Update(int id, string title)
+        {
+            var fields = new Fields<Item>();
+
+            fields.Add(i => i.Id, 21);
+            fields.Add(i => i.Title, title);
+
+            Update(fields);
+        }
+    }
 ```
 
 ## Calling MyRepository
