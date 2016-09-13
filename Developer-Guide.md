@@ -37,6 +37,8 @@ public class MyService : ServiceBase {
 	[Route]
 	public object GetAll() {
 	
+		var id = Model.id; //Parameter
+
 		//TODO
 	
 	}
@@ -48,7 +50,8 @@ public class MyService : ServiceBase {
 
 ``` javascript
 $.ajax({
-	url: '/services/myservice.sps/getall'
+	url: '/services/myservice.sps/getall',
+        data: { id: 1 } /* parameter */
   });
 ```
 
