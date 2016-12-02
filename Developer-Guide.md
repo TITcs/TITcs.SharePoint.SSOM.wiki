@@ -55,7 +55,7 @@ $.ajax({
   });
 ```
 
-## Creating a Model
+## Creating a Entity
 
 ``` C#
 	public class MyItem : SharePointItem
