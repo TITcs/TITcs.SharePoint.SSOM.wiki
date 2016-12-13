@@ -7,13 +7,14 @@ Adding in the web.config located in C:\inetpub\wwwroot\wss\VirtualDirectories\[S
 ``` xml
 
 <configSections>
-    <sectionGroup name="sharePointService">
-      <section name="service" type="TITcs.SharePoint.SSOM.Services.SharePointServiceSection"/>
-    </sectionGroup>
+    <section name="sharePointServices" type="TITcs.SharePoint.SSOM.Services.SharePointServiceSection" />
   </configSections>
-  <sharePointService>
-    <service assemblyName="[NAME_ASSEMBLY_SHAREPOINT_PROJECT]" />
-  </sharePointService>
+   <sharePointServices>
+    <services>
+      <service assemblyName="[NAME_ASSEMBLY_SHAREPOINT_PROJECT]" />
+      <service assemblyName="[NAME_ASSEMBLY_ANOTHER_SHAREPOINT_PROJECT]" />
+    </services>
+  </sharePointServices>
   <appSettings>
     <add key="CacheDurationInMinutes" value="10"/>
   </appSettings>
@@ -27,6 +28,7 @@ Adding in the web.config located in C:\inetpub\wwwroot\wss\VirtualDirectories\[S
 In the **sharePointService** element, change the **assemblyName** property to the assembly name of the sharepoint project.
 
 [NAME_ASSEMBLY_SHAREPOINT_PROJECT] -> MyAssembly.dll
+[NAME_ASSEMBLY_ANOTHER_SHAREPOINT_PROJECT] -> AnotherAssembly.dll
 
 ## Creating a Service
 
